@@ -30,6 +30,11 @@
                     <x-nav-link :href="route('anggaran.index')" :active="request()->routeIs('anggaran.*')">
                         {{ __('Anggaran') }}
                     </x-nav-link>
+                    @if(Auth::user()?->isAdmin())
+                        <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
+                            {{ __('Admin Panel') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -100,6 +105,11 @@
             <x-responsive-nav-link :href="route('anggaran.index')" :active="request()->routeIs('anggaran.*')">
                 {{ __('Anggaran') }}
             </x-responsive-nav-link>
+            @if(Auth::user()?->isAdmin())
+                <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
+                    {{ __('Admin Panel') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->

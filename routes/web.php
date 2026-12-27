@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\BeritaController as AdminBeritaController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\MasterBahanController as AdminMasterBahanController;
+use App\Http\Controllers\Admin\MasterKategoriController as AdminMasterKategoriController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AnggaranController;
 use App\Http\Controllers\MasterBahanController;
 use App\Http\Controllers\MasterKategoriController;
@@ -44,6 +49,22 @@ Route::middleware('auth')->group(function () {
     Route::post('/anggaran/grocery', [AnggaranController::class, 'storeGrocery'])->name('anggaran.grocery.store');
     Route::put('/anggaran/grocery/{id}', [AnggaranController::class, 'updateGrocery'])->name('anggaran.grocery.update');
     Route::delete('/anggaran/grocery/{id}', [AnggaranController::class, 'destroyGrocery'])->name('anggaran.grocery.destroy');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::resource('berita', AdminBeritaController::class)->except(['show'])->parameters([
+        'berita' => 'berita',
+    ]);
+    Route::resource('users', AdminUserController::class)->except(['show'])->parameters([
+        'users' => 'user',
+    ]);
+    Route::resource('master-bahan', AdminMasterBahanController::class)->except(['show'])->parameters([
+        'master-bahan' => 'master_bahan',
+    ]);
+    Route::resource('master-kategori', AdminMasterKategoriController::class)->except(['show'])->parameters([
+        'master-kategori' => 'master_kategori',
+    ]);
 });
 
 require __DIR__.'/auth.php';
