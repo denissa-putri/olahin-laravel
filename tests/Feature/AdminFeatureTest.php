@@ -103,7 +103,7 @@ class AdminFeatureTest extends TestCase
         $this->actingAs($this->admin)
             ->get('/admin')
             ->assertOk()
-            ->assertSee('Admin Panel')
+            ->assertSee('Selamat Datang, Admin!')
             ->assertSee('Total Berita')
             ->assertSee('Total User');
     }

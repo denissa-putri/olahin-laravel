@@ -1,52 +1,49 @@
 <x-guest-layout>
+    <x-slot name="subtitle">Buat akun baru untuk mulai mengatur masak &amp; belanjamu</x-slot>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="username" :value="__('Username')" />
-            <x-text-input id="username" class="block mt-1 w-full" type="text" name="username" :value="old('username')" required autofocus autocomplete="username" />
+        <div class="mb-4">
+            <label for="username" class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
+            <input id="username" type="text" name="username" value="{{ old('username') }}" required autofocus autocomplete="username"
+                   placeholder="Nama kamu"
+                   class="w-full px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF7A00] text-sm">
             <x-input-error :messages="$errors->get('username')" class="mt-2" />
         </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+        <div class="mb-4">
+            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
+                   placeholder="email@contoh.com"
+                   class="w-full px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF7A00] text-sm">
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
+        <div class="mb-4">
+            <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+            <input id="password" type="password" name="password" required autocomplete="new-password"
+                   placeholder="Minimal 8 karakter"
+                   class="w-full px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF7A00] text-sm">
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
+        <div class="mb-6">
+            <label for="password_confirmation" class="block text-sm font-semibold text-gray-700 mb-2">Konfirmasi Password</label>
+            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
+                   placeholder="Ulangi password"
+                   class="w-full px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF7A00] text-sm">
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
+        <button type="submit"
+                class="w-full py-3 bg-[#FF7A00] hover:bg-[#e06b00] text-white font-semibold rounded-full shadow transition text-sm">
+            Daftar
+        </button>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
+        <p class="text-center text-xs text-gray-500 mt-6">
+            Sudah punya akun?
+            <a href="{{ route('login') }}" class="text-[#FF7A00] font-semibold hover:underline">Masuk</a>
+        </p>
     </form>
 </x-guest-layout>
